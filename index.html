@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Petualangan Dunia Profesi - TK Kelompok B</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Header Navigasi -->
+  <header class="topbar">
+    <div class="brand">🌍 <span>Petualangan Dunia Profesi</span></div>
+    <div class="top-controls">
+      <button class="btn-icon" id="btnHome" title="Menu Utama" onclick="goScreen('screenMenu')" style="display:none;">🏠</button>
+      <button class="btn-icon off" id="btnMusic" title="Musik Latar" onclick="toggleMusic()">🎵</button>
+      <button class="btn-icon" id="btnVoice" title="Narasi Suara" onclick="toggleVoice()">🔊</button>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- 1. HALAMAN PEMBUKA -->
+    <section id="screenWelcome" class="screen active">
+      <div class="hero-section">
+        <div class="character-parade">
+          <div class="char-float d1" title="Dokter">🩺👩‍⚕️</div>
+          <div class="char-float d2" title="Guru">📚👨‍🏫</div>
+          <div class="char-float d3" title="Polisi">🚓👮‍♀️</div>
+          <div class="char-float d4" title="Petani">🌾👨‍🌾</div>
+          <div class="char-float d5" title="Koki">🍳👩‍🍳</div>
+          <div class="char-float d6" title="Pilot">✈️👩‍✈️</div>
+          <div class="char-float d7" title="Pemadam Kebakaran">🚒🧑‍🚒</div>
+          <div class="char-float d8" title="Nelayan">🚣‍♂️🐟</div>
+        </div>
+
+        <h1 class="hero-title">PETUALANGAN DUNIA PROFESI</h1>
+        <p class="hero-sub">MENGENAL BERBAGAI MACAM PEKERJAAN • TK KELOMPOK B</p>
+
+        <div class="start-card">
+          <div class="field-group">
+            <label for="childName">Nama Peserta Didik:</label>
+            <input type="text" id="childName" placeholder="Tulis nama panggilanmu..." />
+          </div>
+          <div class="field-group">
+            <label for="childClass">Kelompok / Kelas:</label>
+            <select id="childClass">
+              <option value="TK B1">TK B1</option>
+              <option value="TK B2">TK B2</option>
+              <option value="TK B3">TK B3</option>
+              <option value="TK Kelompok B">TK Kelompok B</option>
+            </select>
+          </div>
+          <button class="btn btn-green btn-full" onclick="mulaiPetualangan()">
+            🚀 MULAI BELAJAR
+          </button>
+          <div id="pendingSyncBox" class="pending-box" style="display:none;">
+            <p>⚠️ Ada hasil belajar offline yang belum terkirim ke Google Spreadsheet.</p>
+            <button class="btn btn-orange btn-sm" onclick="kirimUlangOffline()">🔄 Kirim Ulang Sekarang</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MENU UTAMA -->
+    <section id="screenMenu" class="screen">
+      <div class="menu-banner">
+        <h2 id="greetingTitle">Halo, Sahabat Cilik!</h2>
+        <p>Sentuh kotak kegiatan di bawah ini untuk menjelajahi Dunia Profesi!</p>
+      </div>
+
+      <div class="menu-grid">
+        <div class="menu-tile tile-blue" onclick="bukaMateri()">
+          <span class="tile-emoji">👩‍⚕️👨‍🏫🧑‍🚒</span>
+          <h3>9 Bidang Profesi</h3>
+          <p>Tugas, tempat kerja, peralatan & manfaat 38 jenis pekerjaan</p>
+        </div>
+
+        <div class="menu-tile tile-yellow" onclick="bukaGame()">
+          <span class="tile-emoji">🎮</span>
+          <h3>8 Game Edukasi</h3>
+          <p>Tebak gambar, suara, alat, tempat, bidang, puzzle & manfaat</p>
+        </div>
+
+        <div class="menu-tile tile-pink" onclick="bukaCitaCita()">
+          <span class="tile-emoji">🌈⭐</span>
+          <h3>Cita-Citaku</h3>
+          <p>Kamu ingin menjadi apa ketika besar nanti?</p>
+        </div>
+
+        <div class="menu-tile tile-teal" onclick="bukaSikapPositif()">
+          <span class="tile-emoji">🤝💛</span>
+          <h3>Menghargai Pekerjaan</h3>
+          <p>Semua pekerjaan mulia & bermanfaat bagi sesama</p>
+        </div>
+
+        <div class="menu-tile tile-green" onclick="bukaKuis()">
+          <span class="tile-emoji">🏆</span>
+          <h3>Kuis Evaluasi (15 Soal)</h3>
+          <p>Uji pemahamanmu & dapatkan sertifikat digital</p>
+        </div>
+
+        <div class="menu-tile tile-purple" onclick="bukaModalGuru()">
+          <span class="tile-emoji">👩‍🏫📊</span>
+          <h3>MENU & DASHBOARD GURU</h3>
+          <p>Modul Google Docs & Rekap Nilai Kelas (Terproteksi PIN)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MENU MATERI PEMBELAJARAN (9 BIDANG PEKERJAAN) -->
+    <section id="screenMateri" class="screen">
+      <div class="card-box">
+        <div class="tabs-scroll" id="materiCategoryTabs"></div>
+        <p class="helper-note">👆 Sentuh karakter profesi di bawah untuk mendengar tugas, tempat kerja, alat, dan manfaatnya!</p>
+
+        <div class="profesi-grid" id="profesiGrid"></div>
+
+        <div class="profesi-detail" id="profesiDetail">
+          <div class="detail-avatar" id="detAvatar">👩‍⚕️</div>
+          <div class="detail-body">
+            <h2 id="detName">Dokter</h2>
+            <p id="detTask" class="det-task"></p>
+            <div class="det-badges">
+              <span class="badge-info" id="detPlace">🏥 Tempat Bekerja: Rumah Sakit</span>
+              <span class="badge-info" id="detTool">🩺 Peralatan: Stetoskop</span>
+            </div>
+            <div class="benefit-box" id="detBenefit">
+              🌟 Manfaat bagi Masyarakat: Membantu masyarakat tetap sehat dan sembuh dari sakit.
+            </div>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-blue btn-sm" onclick="ulangSuaraProfesi()">🔊 Dengarkan Penjelasan</button>
+              <button class="btn btn-orange btn-sm" onclick="bunyikanEfekProfesi()">🔔 Bunyikan Suara Kerja</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-bar">
+          <button class="btn btn-purple btn-sm" onclick="goScreen('screenMenu')">⬅️ Kembali ke Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MENU GAME EDUKASI (8 PERMAINAN INTERAKTIF) -->
+    <section id="screenGames" class="screen">
+      <div class="card-box">
+        <div class="tabs-scroll">
+          <button class="tab-pill active" onclick="pilihGame(1, this)">1. Tebak Gambar</button>
+          <button class="tab-pill" onclick="pilihGame(2, this)">2. Tebak Suara</button>
+          <button class="tab-pill" onclick="pilihGame(3, this)">3. Alat Kerja</button>
+          <button class="tab-pill" onclick="pilihGame(4, this)">4. Tempat Kerja</button>
+          <button class="tab-pill" onclick="pilihGame(5, this)">5. Siapa Aku?</button>
+          <button class="tab-pill" onclick="pilihGame(6, this)">6. Kelompok Bidang</button>
+          <button class="tab-pill" onclick="pilihGame(7, this)">7. Puzzle Profesi</button>
+          <button class="tab-pill" onclick="pilihGame(8, this)">8. Manfaat Kerja</button>
+        </div>
+
+        <div class="game-arena" id="gameArena"></div>
+
+        <div class="bottom-bar">
+          <button class="btn btn-purple btn-sm" onclick="goScreen('screenMenu')">⬅️ Kembali ke Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MENU CITA-CITAKU -->
+    <section id="screenCitaCita" class="screen">
+      <div class="card-box">
+        <h2 style="text-align:center; color:#db2777; font-size:1.8rem;">🌈 Kamu Ingin Menjadi Apa Ketika Besar Nanti?</h2>
+        <p class="helper-note">Sentuh gambar profesi pilihanmu, atau ketik cita-cita lainnya di bawah!</p>
+
+        <div class="citacita-grid" id="citaCitaGrid"></div>
+
+        <div class="custom-cita-box">
+          <label for="customCitaInput">✨ Atau tulis cita-cita lainnya di sini:</label>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
+            <input type="text" id="customCitaInput" placeholder="Contoh: Astronot, Arsitek, Penulis..." />
+            <button class="btn btn-pink btn-sm" onclick="simpanCitaCustom()">💖 Pilih Cita-Citaku</button>
+          </div>
+        </div>
+
+        <div id="citaCitaResult" class="citacita-banner" style="display:none;">
+          <h3 id="citaCitaTitle"></h3>
+          <p id="citaCitaMsg"></p>
+        </div>
+
+        <div class="bottom-bar">
+          <button class="btn btn-purple btn-sm" onclick="goScreen('screenMenu')">⬅️ Kembali ke Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MENU SIKAP POSITIF & MENGHARGAI SEMUA PEKERJAAN -->
+    <section id="screenSikap" class="screen">
+      <div class="card-box">
+        <h2 style="text-align:center; color:#0d9488; font-size:1.75rem;">🤝 Menghargai Semua Pekerjaan & Keselamatan</h2>
+        <p class="helper-note">Sentuh setiap kartu untuk mendengarkan pesan kebaikannya!</p>
+
+        <div class="sikap-grid" id="sikapGrid"></div>
+
+        <div class="bottom-bar">
+          <button class="btn btn-purple btn-sm" onclick="goScreen('screenMenu')">⬅️ Kembali ke Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. MENU KUIS EVALUASI (15 SOAL) -->
+    <section id="screenQuiz" class="screen">
+      <div class="card-box">
+        <div class="quiz-top">
+          <span id="quizNumber">Soal 1 dari 15</span>
+          <span id="quizLiveScore">Nilai Sementara: 0</span>
+        </div>
+
+        <div class="game-arena" id="quizArena"></div>
+
+        <div class="bottom-bar">
+          <button class="btn btn-purple btn-sm" onclick="goScreen('screenMenu')">⬅️ Keluar Kuis</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. RINGKASAN KUIS (TOMBOL LIHAT HASIL & ULANGI KUIS) -->
+    <section id="screenQuizSummary" class="screen">
+      <div class="card-box" style="text-align:center;">
+        <div style="font-size:4.5rem;">🎉</div>
+        <h2 style="color:#1e3a8a; font-size:1.9rem; margin:8px 0;">Kuis 15 Soal Selesai!</h2>
+        <p style="font-size:1.15rem; margin-bottom:14px;">Bagus sekali, <b id="sumNama">-</b>! Ini hasil jawabanmu:</p>
+        <div class="cert-details">
+          <p><b>Jumlah Jawaban Benar:</b> <span id="sumBenar">0</span> dari 15 soal</p>
+          <p><b>Jumlah Jawaban Salah:</b> <span id="sumSalah">0</span> soal</p>
+          <p><b>Nilai Akhir:</b> <span id="sumNilai">0</span> (<span id="sumPersen">0%</span>)</p>
+          <p><b>Kategori Perkembangan:</b> <span id="sumKategori">-</span></p>
+        </div>
+        <div class="bottom-bar" style="gap:12px;">
+          <button class="btn btn-green" onclick="bukaHalamanHasil()">🏆 LIHAT HASIL</button>
+          <button class="btn btn-orange" onclick="bukaKuis()">🔄 ULANGI KUIS</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. HALAMAN HASIL BELAJAR & SERTIFIKAT -->
+    <section id="screenResult" class="screen">
+      <div class="card-box">
+        <div class="cert-wrapper">
+          <div class="cert-medals">🏅 🏆 🌟</div>
+          <h2 class="cert-congrats">SELAMAT, KAMU HEBAT!</h2>
+          <p class="cert-label">SERTIFIKAT PENGHARGAAN BELAJAR TK KELOMPOK B</p>
+
+          <div class="cert-details">
+            <p><b>Nama:</b> <span id="resNama">-</span> (<span id="resKelas">-</span>)</p>
+            <p><b>Tema:</b> Profesi dan Macam-Macam Pekerjaan</p>
+            <p><b>Cita-Citaku:</b> <span id="resCitaCita">Belum dipilih</span></p>
+            <p><b>Jumlah Benar:</b> <span id="resBenar">0</span> soal | <b>Jumlah Salah:</b> <span id="resSalah">0</span> soal</p>
+          </div>
+
+          <div class="score-pill">
+            Nilai: <span id="resNilai">0</span> (<span id="resPersen">0%</span>) — Kategori: <span id="resKategori">BSB</span>
+          </div>
+
+          <p id="resMotivation" class="cert-quote"></p>
+          <p class="cert-disclaimer">
+            *Catatan: Kategori di atas merupakan ringkasan hasil kuis, bukan satu-satunya dasar penilaian perkembangan anak.
+          </p>
+
+          <div id="syncStatusBox" class="sync-status">⏳ MENGIRIM HASIL...</div>
+          <button id="btnRetrySend" class="btn btn-orange btn-sm" style="display:none; margin-top:8px;" onclick="kirimHasilKeServer(true)">
+            🔄 Kirim Ulang ke Google Spreadsheet
+          </button>
+        </div>
+
+        <div class="bottom-bar" style="gap:12px;">
+          <button class="btn btn-green" onclick="bukaKuis()">🔄 ULANGI KUIS</button>
+          <button class="btn btn-blue" onclick="goScreen('screenMenu')">🏠 KEMBALI KE MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. DASHBOARD GURU (TERPROTEKSI PIN) -->
+    <section id="screenTeacher" class="screen">
+      <div class="card-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+          <h2 style="color:#5b21b6;">👩‍🏫 Dashboard & Modul Pembelajaran Guru</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-blue btn-sm" onclick="bukaGoogleDocsGuru()">📘 MENU GURU (Google Docs)</button>
+            <button class="btn btn-green btn-sm" onclick="bukaSpreadsheetGuru()">📊 Rekap Lengkap Spreadsheet</button>
+            <button class="btn btn-orange btn-sm" onclick="muatDataDashboard()">🔄 Muat Ulang</button>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-num" id="statTotalAnak">0</span>
+            <span class="stat-lbl">Anak Mengerjakan</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="statRataRata">0</span>
+            <span class="stat-lbl">Rata-rata Kelas</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="statTertinggi">0</span>
+            <span class="stat-lbl">Nilai Tertinggi</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="statTerendah">0</span>
+            <span class="stat-lbl">Nilai Terendah</span>
+          </div>
+        </div>
+
+        <div class="chart-panel">
+          <h4>📈 Grafik Sebaran Kategori Perkembangan Anak</h4>
+          <div class="bar-chart" id="categoryChart"></div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="rekap-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Tanggal</th>
+                <th>Nama Peserta Didik</th>
+                <th>Kelas</th>
+                <th>Nilai</th>
+                <th>Kategori</th>
+                <th>Cita-Cita</th>
+              </tr>
+            </thead>
+            <tbody id="teacherTableBody">
+              <tr><td colspan="7" style="text-align:center;">Memuat data dari Google Spreadsheet...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bottom-bar">
+          <button class="btn btn-purple btn-sm" onclick="goScreen('screenMenu')">⬅️ Keluar Mode Guru</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal PIN Guru -->
+  <div id="pinModal" class="modal-backdrop" style="display:none;">
+    <div class="modal-card">
+      <h3>🔒 Akses Khusus Guru</h3>
+      <p style="margin:8px 0 14px; color:#475569;">Masukkan PIN Guru untuk membuka Dashboard & Modul Pembelajaran:</p>
+      <input type="password" id="teacherPinInput" placeholder="Masukkan PIN (Default: 1234)" maxlength="8" />
+      <div style="display:flex; gap:10px; justify-content:center; margin-top:16px;">
+        <button class="btn btn-green btn-sm" onclick="verifikasiPinGuru()">Masuk</button>
+        <button class="btn btn-purple btn-sm" onclick="tutupModalGuru()">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="feedbackToast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
